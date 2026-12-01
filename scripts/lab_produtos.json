@@ -1,15 +1,14 @@
 /*Base case*/
 GET /
 
-/**/
+# /**/
 POST _analyze
 {
   "analyzer": "portuguese",
   "text": "Notebook Gamer Acer Nitro 5"
 }
 
-
-/*Product CRUD*/
+# /*Product CRUD*/
 DELETE produtos
 
 GET produtos
@@ -45,7 +44,7 @@ PUT produtos
   }
 }
 
-/* Buscas Gerais [text]*/
+# /* Buscas Gerais [text]*/
 GET produtos/_doc/1
 
 GET produtos/_count
@@ -74,7 +73,7 @@ GET produtos/_search
   }
 }
 
-/* Buscas Exatas [Keyword]*/
+# /* Buscas Exatas [Keyword]*/
 GET produtos/_search
 { "query": { "term": { "categoria": "perifericos" } } }
 
@@ -85,7 +84,7 @@ GET produtos/_search
 { "query": { "term": { "nome": "notebook" } } }
 
 
-/* Buscas condicionais com bool */
+# /* Buscas condicionais com bool */
 GET produtos/_search
 {
   "query": {
@@ -107,8 +106,7 @@ GET produtos/_search
   }
 }
 
-
-/* Filtros, Intervalo e Sorting */
+# /* Filtros, Intervalo e Sorting */
 GET produtos/_search
 {
   "query": {
@@ -127,7 +125,7 @@ GET produtos/_search
   "size": 5
 }
 
-/* Agregação */
+# /* Agregação */
 GET produtos/_search
 {
   "size": 0,
@@ -137,10 +135,9 @@ GET produtos/_search
   }
 }
 
-/**/
+# /**/
 PUT produtos/_doc/1
 { "nome": "Notebook Dell Inspiron 15", "descricao": "Notebook com processador Intel Core i5, 8 GB de RAM e SSD de 256 GB, ideal para trabalho e estudo.", "categoria": "informatica", "marca": "Dell", "preco": 3499.90, "estoque": 12, "tags": ["notebook", "trabalho", "estudo"] }
-
 
 POST _bulk?refresh=true
 {"index": {"_index": "produtos", "_id": "1"}}
