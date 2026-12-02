@@ -1,0 +1,6 @@
+PUT usuario
+{
+	"mappings": {
+		"properties":
+	}
+}
